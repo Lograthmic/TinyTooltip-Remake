@@ -73,8 +73,10 @@ LibEvent:attachTrigger("tooltip:item", function(self, tip, link)
         local isModifierDown = IsShiftKeyDown() or IsControlKeyDown() or IsAltKeyDown()
         local showAllByModifier = addon.db.item.modifierShowAll
         local showItemExpansion = addon.db.item.showItemExpansion
+        local showHearthLocation = addon.db.item.showHearthLocation
         if (isModifierDown and showAllByModifier) then
             showItemExpansion = true
+            showHearthLocation = true
         end
         if (showItemExpansion) then
             local itemLink = link
@@ -101,6 +103,14 @@ LibEvent:attachTrigger("tooltip:item", function(self, tip, link)
                 tip:AddLine(format("%s: |cffffffff%s|r", expansionLabel, expansionName), 0, 1, 0.8)
                 tip:Show()
             end
+        end
+        local itemID = link:match("item:(%d+)")
+        if (showHearthLocation and itemID=="6948") then
+            local bindLocation = GetBindLocation()
+            local bindLocationLabel = L["id.bindLocationLabel"]
+            if (not bindLocation) then print("没有绑定旅店") end
+            tip:AddLine(format("%s: |cffffffff%s|r", bindLocationLabel, bindLocation), 0, 1, 0.8)
+            tip:Show()
         end
     end
 

@@ -33,7 +33,9 @@ local T = {
     ["general.hideUnitFrameHint"]            = "Скрыть подсказку о настройке рамки юнита",
    
     ["item.coloredItemBorder"]              = "Цвет границы предмета",
+    ["item.showHearthLocation"]             = "Показывать местоположение привязки",
     ["item.showItemIcon"]                   = "Отображение значка предмета",
+    ["id.bindLocationLabel"]                = "Место привязки",
     ["quest.coloredQuestBorder"]            = "Окрасить границу задания",
    
     ["unit.player.anchor.position"]         = "Положение",
